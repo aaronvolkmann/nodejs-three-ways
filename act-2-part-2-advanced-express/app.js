@@ -73,7 +73,7 @@ app.use(function(err, req, res, next) {
 });
 
 // SOCKET.IO
-var chat = io.of('/chat').on('connection', function(socket){
+io.of('/chat').on('connection', function(socket){
 
     // -- This endpoint is for chat 'posts'
     socket.on('chat', function(data){      
