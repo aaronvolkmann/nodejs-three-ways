@@ -35,7 +35,7 @@ if (Meteor.isClient) {
     }).setView([45.52854352208366,-122.66302943229674], 13);
 
     // assign click event to add markers
-    window.map.on('dblclick', function(event, object) {
+    window.map.on('dblclick', function(event) {
         // We're storing the marker coordinates in an extensibel JSON
         // data structure, to leave room to add more info later
         console.log("inserting marker: " + event.latlng);
