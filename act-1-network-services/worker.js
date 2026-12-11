@@ -53,8 +53,7 @@ function acquireLock(payload, attempt, callback) {
 
         var data = {
             "acquired" : acquired,
-            "lockIdentifier" : lockIdentifier,
-            "payload" : payload
+            "lockIdentifier" : lockIdentifier
         };
         return callback(data);
     });
@@ -68,7 +67,7 @@ function lockCallback(data) {
         console.log("I got the lock!");
 
         // send email notification
-        sendMessage(data);
+        sendMessage();
     }
     else console.log("No lock for me :(");
 }
@@ -79,7 +78,7 @@ function lockCallback(data) {
  * Note: remember to get an application-specific password from your
  * Google account and paste it in below.
  */
-function sendMessage(payload) {
+function sendMessage() {
     console.log("Sending email notification...");
     var smtpTransport = mailer.createTransport("SMTP",{
         service: "Gmail",
