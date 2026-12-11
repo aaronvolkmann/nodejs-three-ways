@@ -217,7 +217,7 @@ Here, we introduce a new object in the application: the Socket.IO Server, create
 		
 		// -- '/chat' is the namespace identifier
 		// -- the callback function is the middleware we define for the namespace identifier
-		var chat = io.of('/chat').on('connection', function(socket){
+		io.of('/chat').on('connection', function(socket){
 			socket.on('chat', function(data){      
 				data.color = 'green';
 				socket.emit('chat', data);
@@ -254,7 +254,7 @@ To help in working with client-side elements and events (the HTML chat form and 
 			$("#chatlog").append($("<p style='color:" + data.color + ";'></p>").text(data.isay));
 		});
 
-		$(document).on('click', "#send_chat", function(e){
+		$(document).on('click', "#send_chat", function(){
 			chat_socket.emit('chat', {isay: $("#chatwindow").val()});
 		    $("#chatwindow").val("");
 		});

@@ -22,7 +22,7 @@
 			$("#chatlog").append($("<p style='color:" + data.color + ";'></p>").text(data.isay));
 		});
 
-		$(document).on('click', "#send_chat", function(e){
+		$(document).on('click', "#send_chat", function(){
 			chat_socket.emit('chat', {isay: $("#chatwindow").val()});
 	    	$("#chatwindow").val("");
 		});
