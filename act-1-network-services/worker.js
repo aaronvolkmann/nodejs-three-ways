@@ -32,14 +32,14 @@ function handleMessage(channel, message) {
 
     var payload = JSON.parse(message);
 
-    acquireLock(payload, 1, lockCallback);
+    acquireLock(payload, lockCallback);
 }
 
 /**
  * Function to try to acquire a lock to send a notification
  * for the incoming message
  */
-function acquireLock(payload, attempt, callback) {
+function acquireLock(payload, callback) {
     // create a lock id string
     var lockIdentifier = "lock." + payload.identifier;
 
