@@ -53,7 +53,6 @@ function acquireLock(payload, attempt, callback) {
 
         var data = {
             "acquired" : acquired,
-            "lockIdentifier" : lockIdentifier,
             "payload" : payload
         };
         return callback(data);
