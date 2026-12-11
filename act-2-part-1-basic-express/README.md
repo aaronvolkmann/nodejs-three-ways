@@ -37,7 +37,7 @@ _Note: you can use any port. be sure it is available! You can also declare any e
 			res.send("hi there");
 		});
 
-		var server = app.listen(4000, function(){
+		app.listen(4000, function(){
 			console.log("Listening on 4000");
 		});
 8. Start your application:  
