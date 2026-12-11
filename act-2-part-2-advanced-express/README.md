@@ -217,7 +217,7 @@ Here, we introduce a new object in the application: the Socket.IO Server, create
 		
 		// -- '/chat' is the namespace identifier
 		// -- the callback function is the middleware we define for the namespace identifier
-		io.of('/chat').on('connection', function(socket){
+		var chat = io.of('/chat').on('connection', function(socket){
 			socket.on('chat', function(data){      
 				data.color = 'green';
 				socket.emit('chat', data);
