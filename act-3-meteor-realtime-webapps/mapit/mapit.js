@@ -49,14 +49,12 @@ if (Meteor.isClient) {
     var markers = Markers.find();
     console.log('# Markers: ' + markers.count());
 
-    // Watch the Markers collection for changes. Specifically, markers added or removed
+    // Watch the Markers collection for new markers
     markers.observe({
         // When a new marker is added to the Markers collection, add it to the map
         added: function(marker) {
             L.marker(marker.coords).addTo(map);
-        },
-        // When a marker is removed, remove it from the map
-        removed: function(marker) {}
+        }
     });
 
   }
