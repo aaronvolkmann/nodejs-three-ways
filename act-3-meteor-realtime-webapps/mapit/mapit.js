@@ -6,17 +6,6 @@ if (Meteor.isClient) {
   // note that this client side map template is accessed
   // in the client html using {{> map}}
 
-  // Register some events
-  /*Template.map.events({
-    'click .map': function(e) {
-        // We're storing the marker coordinates in an extensibel JSON
-        // data structure, to leave room to add more info later
-        Session.set("test", e);
-        //console.log("inserting marker: " + JSON.stringify(e));
-        //Markers.insert({"coords": e.latlng});
-    }
-});*/
-
   Template.userlist.users = function() {
     return Meteor.users.find({});
   };
